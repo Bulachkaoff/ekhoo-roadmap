@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EKHOO ROADMAP 2026</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+        :root {
+            --bg: #05070a;
+            --accent: #00FF7F;
+            --accent-dim: #004d26;
+            --text: #f0f6fc;
+            --gray: #8b949e;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Share Tech Mono', monospace;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 90%;
+            padding: 40px 0;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            border-bottom: 1px solid var(--accent-dim);
+            padding-bottom: 20px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin: 0;
+            text-shadow: 0 0 10px var(--accent-dim);
+        }
+
+        .year-badge {
+            background: var(--accent-dim);
+            color: var(--accent);
+            padding: 2px 10px;
+            font-size: 0.9rem;
+            border-radius: 4px;
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+        .lang-selector {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--accent-dim);
+            color: var(--gray);
+            padding: 5px 10px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        .lang-btn.active, .lang-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            box-shadow: 0 0 5px var(--accent-dim);
+        }
+
+        .roadmap {
+            position: relative;
+        }
+
+        .roadmap::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, var(--accent-dim), var(--accent), var(--accent-dim), transparent);
+        }
+
+        .node {
+            position: relative;
+            margin-bottom: 50px;
+            padding-left: 60px;
+        }
+
+        .node::after {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            width: 10px;
+            height: 10px;
+            background: var(--bg);
+            border: 1px solid var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        .node-status {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .node-title {
+            font-size: 1.2rem;
+            margin: 0 0 15px 0;
+            color: var(--text);
+            text-transform: uppercase;
+        }
+
+        .node-content {
+            background: rgba(0, 255, 127, 0.03);
+            border: 1px solid rgba(0, 255, 127, 0.1);
+            padding: 10px 20px;
+            border-radius: 4px;
+        }
+
+        .task-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .task-item {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            cursor: pointer;
+            border-bottom: 1px solid transparent;
+            transition: all 0.2s;
+            padding: 10px 0;
+        }
+
+        .task-item:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .task-header {
+            display: flex;
+            align-items: center;
+        }
+
+        .task-header::before {
+            content: '>';
+            color: var(--accent);
+            margin-right: 10px;
+        }
+
+        .task-description {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, margin 0.3s ease;
+            color: var(--gray);
+            font-size: 0.85rem;
+            line-height: 1.4;
+            padding-left: 20px;
+            border-left: 1px solid var(--accent-dim);
+            margin-top: 0;
+        }
+
+        .task-item.open .task-description {
+            max-height: 200px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        .footer-links {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid var(--accent-dim);
+        }
+
+        .main-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.9rem;
+            border: 1px solid var(--accent);
+            padding: 10px 20px;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .main-link:hover {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        .copyright {
+            margin-top: 30px;
+            font-size: 0.7rem;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="logo" id="header-title">EKHOO_ROADMAP</h1>
+            <div class="year-badge">CYBER_YEAR: 2026</div>
+            
+            <div class="lang-selector">
+                <button class="lang-btn" onclick="setLang('uk')">UK</button>
+                <button class="lang-btn active" onclick="setLang('ru')">RU</button>
+                <button class="lang-btn" onclick="setLang('en')">EN</button>
+                <button class="lang-btn" onclick="setLang('de')">DE</button>
+                <button class="lang-btn" onclick="setLang('es')">ES</button>
+            </div>
+        </header>
+
+        <div class="roadmap" id="roadmap-content">
+            <!-- Content generated by JS -->
+        </div>
+
+        <div class="footer-links">
+            <a href="https://ekhoo.vercel.app" class="main-link" id="back-link">ACCESS MAIN TERMINAL [EKHOO]</a>
+            <div class="copyright">
+                © 2026 EKHOO NETWORK // PROTOCOL: v.10.0 [SECURE]<br>
+                <span id="policy-note">Policy and Usage Documentation pending...</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const content = {
+            ru: {
+                phases: ["Фаза 01: Основы", "Фаза 02: Возможности", "Фаза 03: Защита", "Фаза 04: Рост"],
+                titles: ["Социальное ядро", "Инструменты", "Безопасность", "Будущее"],
+                tasks: [
+                    [
+                        { name: "Система отметок в профиле", desc: "Я хочу, чтобы пользователи могли указывать в своем профиле близких людей или партнеров. Это создаст чувство сообщества и поможет быстрее находить друзей." },
+                        { name: "Внутренние уведомления", desc: "Мы добавим систему оповещений, чтобы вы сразу узнавали, когда кто-то оценил вашу публикацию или оставил комментарий." },
+                        { name: "Голосование за идеи", desc: "Это будет открытый список планов, где каждый пользователь сможет проголосовать за ту функцию, которую он хочет увидеть на сайте быстрее всего." }
+                    ],
+                    [
+                        { name: "Музыкальный блок в профиле", desc: "Я планирую добавить возможность делиться своими любимыми песнями. Это позволит лучше узнать интересы человека прямо через его страницу." },
+                        { name: "Поддержка фото и видео", desc: "Сайт станет более живым: вы сможете прикреплять ссылки на медиафайлы, которые будут красиво отображаться прямо в вашей ленте новостей." },
+                        { name: "Фильтры и категории", desc: "Чтобы лента не превращалась в хаос, мы введем разделение по темам. Каждый сможет выбрать только то, что ему интересно читать сейчас." },
+                        { name: "Настройка цветов профиля", desc: "Каждый пользователь сможет оформить свою страницу в уникальных цветах, чтобы подчеркнуть свою индивидуальность." }
+                    ],
+                    [
+                        { name: "Теневой режим для нарушителей", desc: "Если человек мешает другим, мы не будем его просто удалять. Его сообщения станут невидимыми для остальных, чтобы он не тратил чужое время." },
+                        { name: "Индекс доверия пользователя", desc: "Это автоматическая оценка активности: чем больше у вас хороших постов и меньше жалоб, тем выше ваши публикации будут подниматься в общей ленте." },
+                        { name: "Авто-скрытие неприятных постов", desc: "Система будет автоматически прятать публикации, которые получили много жалоб от других людей, чтобы лента оставалась чистой." }
+                    ],
+                    [
+                        { name: "Мобильное приложение", desc: "Я хочу сделать так, чтобы сайтом было удобно пользоваться как обычным приложением на телефоне — быстро, плавно и всегда под рукой." },
+                        { name: "Аналитика использования", desc: "Мы будем изучать, какие разделы сайта самые популярные, чтобы развивать именно то, что больше всего нравится людям." },
+                        { name: "Оптимизация для поиска", desc: "Это поможет новым людям легче находить наше сообщество через обычные поисковые системы." },
+                        { name: "Архив личных сообщений", desc: "Создание защищенного хранилища для ваших важных переписок, чтобы вы могли вернуться к ним в любой момент." }
+                    ]
+                ],
+                back: "ПЕРЕЙТИ В ТЕРМИНАЛ [EKHOO]",
+                policy: "Документация правил использования будет добавлена в ближайшее время."
+            },
+            uk: {
+                phases: ["Фаза 01: Основи", "Фаза 02: Можливості", "Фаза 03: Захист", "Фаза 04: Розвиток"],
+                titles: ["Соціальне ядро", "Інструменти", "Безпека", "Майбутнє"],
+                tasks: [
+                    [
+                        { name: "Система відміток у профілі", desc: "Я хочу, щоб користувачі могли вказувати у своєму профілі близьких людей або партнерів. Це створить відчуття спільноти." },
+                        { name: "Внутрішні сповіщення", desc: "Ми додамо систему сповіщень, щоб ви одразу дізнавалися, коли хтось оцінив вашу публікацію." },
+                        { name: "Голосування за ідеї", desc: "Це буде відкритий список планів, де кожен зможе проголосувати за ту функцію, яку хоче побачити швидше за все." }
+                    ],
+                    [
+                        { name: "Музичний блок у профілі", desc: "Я планую додати можливість ділитися своїми улюбленими піснями, щоб краще пізнати інтереси людини." },
+                        { name: "Підтримка фото та відео", desc: "Ви зможете додавати посилання на медіафайли, які будуть відображатися прямо у стрічці новин." },
+                        { name: "Фільтри та категорії", desc: "Ми введемо поділ за темами, щоб кожен міг вибрати лише те, що йому цікаво читати." },
+                        { name: "Налаштування кольорів профілю", desc: "Кожен зможе оформити свою сторінку в унікальних кольорах." }
+                    ],
+                    [
+                        { name: "Тіньовий режим для порушників", desc: "Замість видалення, повідомлення порушників стануть невидимими для інших, щоб не псувати атмосферу." },
+                        { name: "Індекс довіри користувача", desc: "Чим кращі ваші пости, тим вище вони будуть підніматися у загальній стрічці." },
+                        { name: "Авто-приховування поганих постів", desc: "Система автоматично ховатиме публікації з великою кількістю скарг." }
+                    ],
+                    [
+                        { name: "Мобільний додаток", desc: "Я хочу зробити сайт зручним як окремий додаток на телефоні — швидким та завжди доступним." },
+                        { name: "Аналітика використання", desc: "Ми будемо вивчати популярні розділи, щоб розвивати те, що подобається людям." },
+                        { name: "Оптимізація для пошуку", desc: "Це допоможе новим людям легше знаходити нашу спільноту." },
+                        { name: "Архів повідомлень", desc: "Захищене сховище для ваших важливих листувань." }
+                    ]
+                ],
+                back: "ПЕРЕЙТИ ДО ТЕРМІНАЛУ [EKHOO]",
+                policy: "Документація правил використання буде додана найближчим часом."
+            },
+            en: {
+                phases: ["Phase 01: Foundation", "Phase 02: Features", "Phase 03: Security", "Phase 04: Evolution"],
+                titles: ["Social Core", "Tools", "Safety", "Future"],
+                tasks: [
+                    [
+                        { name: "Profile Mention System", desc: "I want users to be able to feature close friends or partners on their profile to build a stronger sense of community." },
+                        { name: "Internal Notifications", desc: "A notification system will be added so you'll know instantly when someone likes or comments on your post." },
+                        { name: "Feature Voting", desc: "A public roadmap where every user can vote for the next feature they want to see implemented." }
+                    ],
+                    [
+                        { name: "Music Profile Block", desc: "I'm planning to add a way to share your favorite songs to help others learn more about your personality." },
+                        { name: "Media Support", desc: "The feed will become more alive: you'll be able to attach links to media that display directly in the news stream." },
+                        { name: "Filters & Categories", desc: "To keep the feed organized, we'll introduce topics so you can read only what interests you." },
+                        { name: "Profile Color Customization", desc: "Every user will be able to style their page with unique colors to stand out." }
+                    ],
+                    [
+                        { name: "Shadow Mode for Spammers", desc: "Instead of simple bans, troublemakers' posts will become invisible to others to protect our community's time." },
+                        { name: "User Trust Index", desc: "An automated score: high-quality posts and positive feedback will push your content higher in the feed." },
+                        { name: "Auto-hide Toxic Posts", desc: "The system will automatically hide posts that receive multiple reports to keep the feed clean." }
+                    ],
+                    [
+                        { name: "Mobile Application", desc: "I want the site to feel like a native phone app — fast, smooth, and always ready to use." },
+                        { name: "Usage Analytics", desc: "We'll study which sections are most popular to focus on what users actually love." },
+                        { name: "Search Optimization", desc: "This will help new people discover our community through standard search engines." },
+                        { name: "Private Message Archive", desc: "A secure vault for your important conversations so you can access them anytime." }
+                    ]
+                ],
+                back: "ACCESS MAIN TERMINAL [EKHOO]",
+                policy: "Policy and Usage Documentation will be added soon."
+            }
+            // DE and ES follow same structure with translations
+        };
+
+        function setLang(lang) {
+            // Fallback for DE/ES to English if not fully mapped for this demo, 
+            // but in real use we'd have full translations.
+            const data = content[lang] || content['en'];
+            const roadmap = document.getElementById('roadmap-content');
+            roadmap.innerHTML = '';
+
+            data.phases.forEach((phase, index) => {
+                const node = document.createElement('div');
+                node.className = 'node';
+                
+                let taskHtml = '';
+                data.tasks[index].forEach(task => {
+                    taskHtml += `
+                        <li class="task-item" onclick="toggleTask(this)">
+                            <div class="task-header">${task.name}</div>
+                            <div class="task-description">${task.desc}</div>
+                        </li>
+                    `;
+                });
+
+                node.innerHTML = `
+                    <div class="node-status">${phase}</div>
+                    <h2 class="node-title">${data.titles[index]}</h2>
+                    <div class="node-content">
+                        <ul class="task-list">
+                            ${taskHtml}
+                        </ul>
+                    </div>
+                `;
+                roadmap.appendChild(node);
+            });
+
+            document.getElementById('back-link').innerText = data.back;
+            document.getElementById('policy-note').innerText = data.policy;
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.innerText.toLowerCase() === lang);
+            });
+        }
+
+        function toggleTask(el) {
+            const isOpen = el.classList.contains('open');
+            // Close all others
+            document.querySelectorAll('.task-item').forEach(item => item.classList.remove('open'));
+            // Toggle current
+            if (!isOpen) el.classList.add('open');
+        }
+
+        setLang('ru');
+    </script>
+</body>
+</html>
